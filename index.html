@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Watchdog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Password Gate -->
+  <div id="gate" class="gate">
+    <div class="gate-card">
+      <div class="gate-logo">🐕</div>
+      <h1>Subscription Watchdog</h1>
+      <p>Enter your access code to continue</p>
+      <form id="gateForm">
+        <input type="password" id="accessCode" placeholder="Access code" autocomplete="current-password">
+        <div id="gateError" class="error hidden">Incorrect access code. Try again.</div>
+        <button type="submit">Unlock</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div id="app" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div class="logo">🐕 Subscription Watchdog</div>
+        <button id="addBtn" class="btn btn-primary">+ Add Subscription</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Stats -->
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Monthly Spend</div>
+          <div class="stat-value" id="monthlySpend">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Yearly Spend</div>
+          <div class="stat-value" id="yearlySpend">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Subscriptions</div>
+          <div class="stat-value" id="subCount">0</div>
+        </div>
+      </section>
+
+      <!-- Upcoming Renewals -->
+      <section id="renewalsSection" class="hidden">
+        <h2 class="section-title">⚠️ Renewing in the next 7 days</h2>
+        <div id="renewalsList" class="renewals-list"></div>
+      </section>
+
+      <!-- Subscriptions Table -->
+      <section class="table-section">
+        <div class="table-header">
+          <h2 class="section-title">All Subscriptions</h2>
+          <div class="sort-controls">
+            <span>Sort by:</span>
+            <button class="sort-btn active" data-sort="name">Name</button>
+            <button class="sort-btn" data-sort="cost">Cost</button>
+            <button class="sort-btn" data-sort="renewal">Renewal</button>
+          </div>
+        </div>
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon">📋</div>
+          <p>No subscriptions yet.</p>
+          <p class="empty-sub">Click <strong>+ Add Subscription</strong> to get started.</p>
+        </div>
+        <div class="table-wrapper">
+          <table id="subTable" class="hidden">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Cost</th>
+                <th>Renewal Date</th>
+                <th>Last Used</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="subTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Subscription</h3>
+        <button id="modalClose" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="subForm" novalidate>
+        <input type="hidden" id="subId">
+        <div class="form-group">
+          <label for="subName">Name</label>
+          <input type="text" id="subName" placeholder="e.g. ChatGPT Plus" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="subCost">Cost</label>
+            <div class="input-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="subCost" step="0.01" min="0" placeholder="0.00" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subBilling">Billing</label>
+            <select id="subBilling">
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="subRenewal">Next Renewal Date</label>
+            <input type="date" id="subRenewal" required>
+          </div>
+          <div class="form-group">
+            <label for="subCategory">Category</label>
+            <select id="subCategory">
+              <option value="AI Tool">AI Tool</option>
+              <option value="SaaS">SaaS</option>
+              <option value="Streaming">Streaming</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div id="formError" class="error hidden">Please fill in all required fields.</div>
+        <div class="modal-footer">
+          <button type="button" id="modalCancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-overlay" id="confirmOverlay"></div>
+    <div class="modal-card modal-sm">
+      <h3>Delete Subscription</h3>
+      <p id="confirmText">Are you sure you want to delete this subscription?</p>
+      <div class="modal-footer">
+        <button id="confirmCancel" class="btn btn-secondary">Cancel</button>
+        <button id="confirmDelete" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
